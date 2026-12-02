@@ -23,6 +23,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+from hevi.video.hyperframes_capture import find_chromium_executable
 from hevi.video.hyperframes_seek import (  # noqa: E402
     EmbedLayer,
     build_seek_page,
@@ -304,8 +305,12 @@ async def _capture_frames(
     """Chrome Headless 逐帧捕获。"""
     total_frames = int(duration * fps)
 
-    # 尝试 chrome headless 截图
-    chrome_bin = shutil.which("google-chrome-stable") or shutil.which("chrome")
+    # 尝试 chrome headless 截图。容器内没有 google-chrome-stable/chrome，但 /pwbrowsers
+    # 下有 headless-shell（Playwright 挂载点，与 GSAP 路同源）：先用 resolver 找已装的
+    # 可执行文件，找不到再回落到 PATH 查找；两者皆无才走静态 fallback。
+    chrome_bin = (
+        find_chromium_executable() or shutil.which("google-chrome-stable") or shutil.which("chrome")
+    )
     if not chrome_bin:
         logger.warning("Chrome not found, using fallback (static screenshot)")
         # fallback: 只截一帧 + 复制
@@ -317,10 +322,20 @@ async def _capture_frames(
                 shutil.copy(single, frames_dir / f"frame_{i:04d}.png")
         return
 
-    # Chrome headless 逐帧截图
+    # Chrome headless 逐帧截图。实测：--virtual-time-budget 不能驱动 CSS 动画走时
+    #（动画按真实时间走，预算 100/350/600ms 截到的全是同一帧），故逐帧按时间寻址：
+    # 注入“暂停全部动画 + 负 delay 定位到目标时刻”的样式（与 GSAP 驱动的 HF.seek
+    # 同义，确定性），虚拟时间预算只负责加载/绘制（固定 100ms）。
+    html_text = html_path.read_text(encoding="utf-8")
     for frame_idx in range(total_frames):
         time_ms = (frame_idx / fps) * 1000
         output_frame = frames_dir / f"frame_{frame_idx:04d}.png"
+        seek_path = html_path.with_name(f"seek_{frame_idx:04d}.html")
+        seek_style = (
+            "<style>*{animation-play-state:paused!important;"
+            f"animation-delay:-{time_ms / 1000:.3f}s!important}}</style></head>"
+        )
+        seek_path.write_text(html_text.replace("</head>", seek_style, 1), encoding="utf-8")
 
         cmd = [
             chrome_bin,
@@ -330,8 +345,8 @@ async def _capture_frames(
             f"--window-size={width},{height}",
             f"--screenshot={output_frame}",
             f"--run-all-compositor-stages-before-draw",
-            f"--virtual-time-budget=100",
-            str(html_path),
+            "--virtual-time-budget=100",
+            str(seek_path),
         ]
 
         try:

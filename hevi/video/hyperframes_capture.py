@@ -44,9 +44,19 @@ def vendor_paths() -> dict[str, Path]:
     return out
 
 
+# 浏览器寻址候选顺序：显式 env > 容器挂载点 /pwbrowsers > 用户家目录 > 宿主固定路径。
+# /pwbrowsers 是部署事实：宿主 ~/.cache/ms-playwright 以只读方式挂载在容器 /pwbrowsers
+# （deploy/docker-compose-cftunnel.yml）；resolver 拥有浏览器寻址，须编码该事实，否则
+# 容器内其余候选全空、Playwright 找不到浏览器（2026-12-03 GSAP 路失败根因）。
+PLAYWRIGHT_BROWSERS_CANDIDATES = (
+    "/pwbrowsers",
+    str(Path.home() / ".cache" / "ms-playwright"),
+    "/home/soffy/.cache/ms-playwright",
+)
+
+
 def resolve_playwright_browsers() -> str | None:
-    cands = [os.environ.get("PLAYWRIGHT_BROWSERS_PATH"), str(Path.home() / ".cache" / "ms-playwright"),
-             "/home/soffy/.cache/ms-playwright"]
+    cands = [os.environ.get("PLAYWRIGHT_BROWSERS_PATH"), *PLAYWRIGHT_BROWSERS_CANDIDATES]
     for c in cands:
         if c and Path(c).is_dir() and any("chromium" in d.name for d in Path(c).iterdir()):
             os.environ["PLAYWRIGHT_BROWSERS_PATH"] = c
