@@ -83,18 +83,19 @@ python -m hevi.db.migration_gate sync-check
   幂等）。回滚时若需清除，按 id 定点删除，不可整库恢复覆盖新业务数据。
 - DDL 期间 `video_tasks` 短暂加锁；回滚窗口避开渲染高峰。
 
-## 5. 备份链（2026-11-21 核实）
+## 5. 备份链（2026-11-21 核实，2026-12-03 更新）
 
 - 每日备份 systemd（`hevi-backup.timer`，每天 04:00 Asia/Shanghai）正常：
-  最新一份 `hevi-20261120T200000Z.dump`（3,843,001 B），`sha256sum -c`
-  **OK**；保留 7 份；`backup.log` 显示 11-17 至 11-20 每天成功；
-  `hevi-backup.service` 最近一次 `Result=success`、`ExecMainStatus=0`。
-- **未证实项——恢复演练无记录**：`hevi-restore-drill` 只把日志打到 stdout，
-  无日志文件；全盘检索（/var/log、journal 自 11-01 起、备份目录）未找到
-  任何一次演练运行记录。备份“成功”已证实，备份“可恢复”**未证实**。
-  上线前须跑一次演练（只建临时库 `hevi_restore_drill_*`，校验后自动删除，
-  绝不碰生产库）：
-  `sudo /usr/local/sbin/hevi-restore-drill`。
+  最新一份 `hevi-20261202T200000Z.dump`（3,852,771 B），`sha256sum -c`
+  **OK**；保留 7 份（20261127–20261202）；11-21 核实的那份
+  `hevi-20261120T200000Z.dump` 已因 7 天保留期轮转出。
+- **恢复演练已留档（2026-12-03）**：`/usr/local/sbin/hevi-restore-drill
+  /data/soffy/backups/hevi-daily/hevi-20261202T200000Z.dump` exit 0；
+  临时库 `hevi_restore_drill_20261202203737` 恢复后校验
+  tables=79、alembic=`s16c1d2e3f4a5`、users=5335、video_tasks=3134，
+  演练后临时库已删，绝不碰生产库。日志：
+  `/data/soffy/backups/hevi-daily/restore-drill-20261203.log`。
+  备份“可恢复”**已证实**。
 - 附带：`systemctl status hevi-backup.timer` 提示 unit 文件已改动、需
   `daemon-reload`（timer 本身仍在正常触发，下次维护时顺手 reload）；
   `platform-postgres-backup` unhealthy 与 hevi 无关（另案跟进）。
@@ -158,7 +159,7 @@ python -m hevi.db.migration_gate sync-check
 
 ## 9. 残留与待定
 
-- 恢复演练无记录（§5）：上线前必须跑一次并留档。
+- 恢复演练已留档（§5，2026-12-03）：最新备份演练通过，日志见 §5。
 - render 回滚镜像提交已钉死（§3，2026-12-03）：`b5721a75`，代码 head s16，回切不倒挂。
 - `hevi-deploy` 本身未改：构建与切换仍一体；§6 第 5 步的手动迁移须在
   `hevi-deploy` 触发重建**之前**完成，否则新容器会因门禁拒绝启动
