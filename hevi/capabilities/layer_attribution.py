@@ -1,7 +1,7 @@
 """Central 3O layer attribution table for the capabilities registry.
 
 Generated from ``~/workspace/3o-conformance/layer_attribution.json``
-(638 capabilities, one entry each, no "unclassified" remainder).
+(643 capabilities, one entry each, no "unclassified" remainder).
 Regenerate — never hand-edit entries — with
 ``scripts/ci/gen_layer_attribution.py`` (reads the JSON, writes this file).
 
@@ -24,6 +24,11 @@ LAYER_ATTRIBUTION: dict[str, dict[str, Any]] = {
 
     'agent.ops_bridge': {"layer": 'obase', "reason": '持久化存储/作业基础设施：跨调用状态与存取，横切（SPEC §3 obase.persistence 族）', "file": 'hevi/capabilities/registry.py'},
     'anatomy_explainer': {"layer": 'omodul', "reason": '多关注点业务事务：生成/校验/装配/会话状态组合，交付端到端产物（SPEC §6）', "file": 'hevi/capabilities/anatomy_explainer/renderer.py'},
+    'anidoodle.draw_clip': {"layer": 'oskill', "reason": '多步组合：代码绘制过程成片＋确定性门禁＋导出校验（SPEC §5）', "file": 'hevi/capabilities/anidoodle.py'},
+    'anidoodle.gate': {"layer": 'oskill', "reason": '多规则组合门禁/算法：确定性门禁＋导出校验多项判定（门禁规则）', "file": 'hevi/capabilities/anidoodle.py'},
+    'anidoodle.music': {"layer": 'oskill', "reason": '多步组合：代码作曲＋合成＋调性/响度/掩蔽/新颖度多项判定（SPEC §5）', "file": 'hevi/capabilities/anidoodle.py'},
+    'anidoodle.still': {"layer": 'oskill', "reason": '多步组合：代码绘制静帧＋哈希校验＋产物复制（SPEC §5）', "file": 'hevi/capabilities/anidoodle.py'},
+    'anidoodle.style_list': {"layer": 'oskill', "reason": '多步骤 stateless 算法：32 风格表＋逐项校验＋分组＋按主题/意图推荐组合，单关注点、无业务事务语义（SPEC §5）', "file": 'hevi/capabilities/anidoodle.py'},
     'animation.brush_wipe': {"layer": 'oprim', "reason": '单原子执行/单变换：一次外部执行或单次纯变换，内部往返属同一作业（原子执行约定）', "file": 'hevi/capabilities/handpaint_anim.py'},
     'animation.gsap_timeline_plan': {"layer": 'oskill', "reason": '多步骤 stateless 算法：组合 ≥2 个原子操作，单关注点、无业务事务语义（SPEC §5）', "file": 'hevi/capabilities/gsap_timeline.py'},
     'animation.guide_check': {"layer": 'oskill', "reason": '多规则组合门禁/算法：check_ 内联多规则或组合多个子判定（门禁规则）', "file": 'hevi/capabilities/handpaint_anim.py'},

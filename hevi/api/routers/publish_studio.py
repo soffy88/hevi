@@ -10,14 +10,41 @@
 from __future__ import annotations
 
 import logging
-from typing import Any
+from typing import Annotated, Any
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, Field
+
+from hevi.auth.dependencies import get_current_user
+from hevi.auth.jwt_handler import decode_access_token
 
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/studio", tags=["studio"])
+
+
+# 真发路径鉴权 (2026-12-03 Soffy 拍板 ②): confirm / auto_publish 须登录,
+# 预发布 (auto_publish=False) 不动。confirm 用仓内主鉴权
+# Depends(get_current_user); publish/batch 的门禁取决于请求体, 无法用
+# plain Depends 表达, 故用与 /api/files 及
+# /api/studio/artifacts/download 同款的 Bearer JWT 校验
+# (files.py / studio.py download 端点): 无 token / token 无效 -> 401。
+_optional_bearer = HTTPBearer(auto_error=False)
+
+
+def _require_token_for_real_publish(
+    credentials: HTTPAuthorizationCredentials | None,
+) -> None:
+    """真发路径的 JWT 门禁, 与 files.py 同款 401 语义。"""
+    if credentials is None:
+        raise HTTPException(status_code=401, detail="Missing token")
+    try:
+        payload = decode_access_token(credentials.credentials)
+    except Exception as exc:
+        raise HTTPException(status_code=401, detail="Invalid or expired token") from exc
+    if not payload.get("sub"):
+        raise HTTPException(status_code=401, detail="Invalid token: missing sub")
 
 
 # ===================================================================
@@ -50,8 +77,13 @@ class ScheduleRequest(BaseModel):
 
 
 @router.post("/publish")
-async def api_publish(req: PublishRequest):
+async def api_publish(
+    req: PublishRequest,
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(_optional_bearer)] = None,
+):
     """发布单个视频到指定平台。"""
+    if req.auto_publish:
+        _require_token_for_real_publish(credentials)
     from hevi.publisher import (
         PublishPlatform, PublishTask, publish_video, get_platform_config,
     )
@@ -75,8 +107,13 @@ async def api_publish(req: PublishRequest):
 
 
 @router.post("/publish/batch")
-async def api_publish_batch(req: BatchPublishRequest):
+async def api_publish_batch(
+    req: BatchPublishRequest,
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(_optional_bearer)] = None,
+):
     """批量发布到多个平台。"""
+    if req.auto_publish:
+        _require_token_for_real_publish(credentials)
     from hevi.publisher import (
         PublishPlatform, PublishTask, PublishBatchRequest, publish_batch,
     )
@@ -101,7 +138,10 @@ async def api_publish_batch(req: BatchPublishRequest):
 
 
 @router.post("/publish/confirm")
-async def api_confirm_publish(req: ConfirmRequest):
+async def api_confirm_publish(
+    req: ConfirmRequest,
+    _user: Annotated[dict[str, Any], Depends(get_current_user)],
+):
     """确认预发布任务,点击发布。"""
     from hevi.publisher import confirm_publish
     result = await confirm_publish(req.task_id)

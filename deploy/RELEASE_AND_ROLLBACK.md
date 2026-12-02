@@ -56,11 +56,11 @@ python -m hevi.db.migration_gate sync-check
    checkout --detach <目标提交>` 后按 `deploy/ops/hevi-deploy` 重新构建；
 2. **回滚镜像 tag**（已存在，直接回切容器镜像）：
 
-| 镜像 tag | 镜像 ID | 对应提交（2026-11-21 核实） | 核实方法 |
+| 镜像 tag | 镜像 ID | 对应提交（2026-11-21 核实；render 行 2026-12-03 补钉） | 核实方法 |
 |---|---|---|---|
 | `hevi-api-rollback:20261112e0` | `a0f474df7a58` | main @ **`41f24e6b`**（2026-11-11 03:25，feat(s30)） | 镜像内含 `hevi/anidoodle/soundpack.py`（该提交新增）、无 `hevi/sand3d`（下一提交 `9bc10b06` 16:20 新增）；含 63 个迁移文件、含 s16；镜像创建 2026-11-11 03:34:57 UTC，hevi-release reflog 在 03:29:02 切到 41f24e6b |
 | `hevi-web-rollback:20261111e` | `105ce51640dc`（与 `hevi-web:20261111d` 同一镜像） | main @ **`1a3b9dd4`**（2026-11-10 20:19，fix(s29)，前端部分） | 构建产物 `.next/.../anidoodle/page-*.js` 含该提交的 AnidoodleStudio 改动（“代码绘制引擎已就绪”）；镜像创建 2026-11-10 20:21:39 UTC，下一提交 `4db3fab5`（20:26）只改后端 |
-| `hevi-render-rollback:20261112e0` | `d1433f51a278` | **未钉死** | 镜像创建 2026-11-10 17:13:37 UTC，镜像内无 git 元数据，本次未做文件级比对；使用前须先核对，或直接从 hevi-release 重建 |
+| `hevi-render-rollback:20261112e0` | `d1433f51a278` | main @ **`b5721a75`**（2026-11-10 16:54，feat(s27) handraw-style） | 镜像内含 `hevi/api/routers/style_library.py` 与 `hevi/image/handraw_data/credit_policy.json`（该提交新增）、无 `hevi/scriptcraft`（下一提交 `025f8731` 17:52 新增）、无 `hevi/sand3d`/`hevi/anidoodle`；`hevi/ai_drama/cost_gate.py` sha256 与该提交版 blob `74b3fc91…` 一致；含 63 个迁移文件、含 s16；镜像创建 2026-11-10 17:13:37 UTC（tag 日期 20261112 与实际创建日不符，以创建时间为准） |
 
 注意：api 回滚镜像 `41f24e6b` 的代码 head 也是 s16，与生产库 head 一致——
 回切该镜像**不会**造成库倒挂（只丢 11-11 之后新增的能力，属预期回滚代价）。
@@ -145,8 +145,8 @@ python -m hevi.db.migration_gate sync-check
    不是故障）。
 2. 回滚前置校验：对目标源跑 `sync-check`（目标代码 head 必须不低于库
    head 目标值；倒挂即停，换回滚源）。
-3. 镜像回切到 §3 的回滚 tag（api/web/render-worker；render tag 未钉死，
-   优先从 hevi-release 重建）。
+3. 镜像回切到 §3 的回滚 tag（api/web/render-worker；render tag 已钉死为
+   `b5721a75`，见 §3）。
 4. 库回滚（仅当新迁移无业务数据写入时）：`alembic downgrade` 回到
    `s16c1d2e3f4a5`，先执行 §4 的 drama_render 行检查；有行则只回滚代码、
    保留 s16。
@@ -159,7 +159,7 @@ python -m hevi.db.migration_gate sync-check
 ## 9. 残留与待定
 
 - 恢复演练无记录（§5）：上线前必须跑一次并留档。
-- render 回滚镜像提交未钉死（§3）：使用前核对或重建。
+- render 回滚镜像提交已钉死（§3，2026-12-03）：`b5721a75`，代码 head s16，回切不倒挂。
 - `hevi-deploy` 本身未改：构建与切换仍一体；§6 第 5 步的手动迁移须在
   `hevi-deploy` 触发重建**之前**完成，否则新容器会因门禁拒绝启动
   （安全，但会表现为 api 停机直到人工迁移）。

@@ -59,6 +59,8 @@ from typing import Any
 __all__ = [
     "DEFAULT_STYLE",
     # audio mastering
+    "RENDER_ROUTES",
+    "ROUTE_ALIASES",
     "TARGET_TRUE_PEAK_DBTP",
     "StoryFilmError",
     "apply_gain_control",
@@ -68,6 +70,7 @@ __all__ = [
     "choose_mastering",
     "compute_gain_db",
     "estimate_narration_seconds",
+    "film_render_entry_for",
     "generate_continuation_beats",
     "generate_story",
     "infer_beat_emotion",
@@ -80,6 +83,7 @@ __all__ = [
     "parse_continuation_beats",
     "parse_story_draft",
     "render_motion_film",
+    "resolve_render_route",
     "run_story_film",
     "trim_draft_to_max_chars",
 ]
@@ -1138,6 +1142,54 @@ class _Ledger:
         )
 
 
+
+# ===================================================================
+# Render routing (orphan-route fix): the in-house film route is Ken Burns
+# motion over shot stills (``render_motion_film``). ``hyperframes`` is
+# only its legacy alias; the CSK styled renderer
+# (``video.hyperframes_styled_render``) is a separate capability and is
+# not on this pipeline's path.
+# ===================================================================
+
+RENDER_ROUTES: dict[str, dict[str, str]] = {
+    "ken_burns": {
+        "entry": "hevi.storyfilm.pipeline.render_motion_film",
+        "produces": "film.mp4",
+    },
+    "pixstag_package": {
+        "entry": "hevi.storyfilm.pipeline.build_pixstag_package",
+        "produces": "pixstag_package.json",
+    },
+}
+
+ROUTE_ALIASES: dict[str, str] = {
+    "hyperframes": "ken_burns",
+}
+
+
+def resolve_render_route(route: str) -> str:
+    """Resolve a requested render route to its canonical name.
+
+    Legacy aliases (``hyperframes``) map to the canonical route
+    (``ken_burns``). Anything else unknown raises StoryFilmError.
+    """
+    canonical = ROUTE_ALIASES.get(route, route)
+    if canonical not in RENDER_ROUTES:
+        raise StoryFilmError(f"unknown render_route: {route!r}")
+    return canonical
+
+
+def film_render_entry_for(route: str) -> dict[str, str]:
+    """Describe the film-render entry point for a requested route."""
+    canonical = resolve_render_route(route)
+    return {
+        "canonical_route": canonical,
+        "requested_route": route,
+        "entry": RENDER_ROUTES[canonical]["entry"],
+        "produces": RENDER_ROUTES[canonical]["produces"],
+    }
+
+
 async def run_story_film(
     *,
     premise: str,
@@ -1164,6 +1216,10 @@ async def run_story_film(
         "aspect": aspect,
     }
     ledger = _Ledger(out_dir, meta)
+
+    # Canonicalize the render route up front: legacy "hyperframes" is the
+    # Ken Burns route; unknown routes fail fast before any stage spends.
+    canonical_route = resolve_render_route(render_route)
 
     async def stage(name, coro_factory):  # type: ignore[no-untyped-def]
         try:
@@ -1436,7 +1492,7 @@ async def run_story_film(
 
     # -- 5b. music (opt-in; any failure degrades to narration-only) --------
     film_audio_path = narration_path
-    if music and render_route == "hyperframes":
+    if music and canonical_route == "ken_burns":
         try:
             import numpy as np
 
@@ -1525,7 +1581,7 @@ async def run_story_film(
     delivery_extra["film_audio"] = str(film_audio_path)
 
     # -- 6. render --------------------------------------------------------------
-    if render_route == "hyperframes":
+    if canonical_route == "ken_burns":
 
         async def _render():
             # Ken Burns motion render (see the motion section header):
@@ -1559,7 +1615,7 @@ async def run_story_film(
         )
         ledger.mark("gates", "ok", artifacts=["gates.json"])
         delivery_extra["gates"] = gates
-    elif render_route == "pixstag_package":
+    elif canonical_route == "pixstag_package":
         package = build_pixstag_package(
             premise=premise, draft=draft, shots=shots, aspect=aspect,
             narration_path=narration_path,

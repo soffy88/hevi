@@ -130,9 +130,9 @@ jobs:
       - name: Pytest
         run: uv run pytest tests/ --cov=hevi --cov-report=term --cov-fail-under=80
 
-      # 供应链门禁：High/Critical 依赖漏洞不得无条件进入主干。
-      - name: Dependency audit (pip-audit)
-        run: uvx pip-audit --strict
+      # pip-audit 已移除 (2026-12-03 决定 ④): 它只审自己 28 包的临时环境,
+      # 永远审不到 hevi 的 250 个依赖; 供应链门禁以 supply-chain job 的
+      # Trivy 扫描为准 (阈值 --severity HIGH,CRITICAL 未动)。
 
       - name: Secret scan (gitleaks)
         uses: gitleaks/gitleaks-action@v2
