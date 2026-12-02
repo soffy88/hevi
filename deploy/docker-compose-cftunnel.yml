@@ -203,8 +203,12 @@ services:
     depends_on:
       hevi-redis:
         condition: service_healthy
+    # P0-4: fail-closed migration gate. The api must NOT auto-apply
+    # migrations at startup; a pending/inverted/unreachable DB refuses to
+    # start. Migrations go through the manual step documented in
+    # deploy/RELEASE_AND_ROLLBACK.md, section 6 step 5.
     command: >
-      sh -c "alembic upgrade heads &&
+      sh -c "python -m hevi.db.migration_gate check &&
              uvicorn hevi.api.main:app --host 0.0.0.0 --port 8000 --workers 1"
     healthcheck:
       test: ["CMD", "curl", "-sf", "http://localhost:8000/api/health"]

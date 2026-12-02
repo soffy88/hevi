@@ -45,6 +45,11 @@ docker compose ... up -d --no-deps --force-recreate hevi-api hevi-worker hevi-sc
 - APP_ENV=production 下弱密码会拒绝启动；数据库和 MinIO 凭据已在 2026-10-11 换成强密码（旧 `.env` 备份为 `.env.bak-20261011`）。
 - 发布 worktree 的 `main` 由提交方推送 `origin/main` 后再 `fetch`；**不接受从脏工作树构建**。
 
+> 发布 / 回滚源头与迁移门禁见 `deploy/RELEASE_AND_ROLLBACK.md`：
+> 发布源头唯一是 hevi-release 工作树，pubfix 已作废；回滚源头为
+> hevi-release 或回滚镜像 tag；api 启动不再自动迁移，迁移只走文内
+> 第 6 节第 5 步的手动步骤。
+
 
 ## main 与 worktree 规则（S26 起）
 
