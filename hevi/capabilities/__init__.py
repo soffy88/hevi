@@ -2152,6 +2152,34 @@ from . import livestudio_clip_schedule_schema as _livestudio_clip_schedule_schem
 _livestudio_clip_schedule_schema.register_livestudio_clip_schedule_schema_capabilities_once()
 from . import livestudio_semantic_route_schema as _livestudio_semantic_route_schema  # noqa: E402,F401
 _livestudio_semantic_route_schema.register_livestudio_semantic_route_schema_capabilities_once()
+# Editkin graft (see EDITKIN_ATTRIBUTION.md):
+# qa.editkin_mcp_plan_gate, qa.editkin_editgraph_gate,
+# qa.editkin_auto_roto_route_gate, qa.editkin_podcast_director_gate,
+# video.editkin_mcp_plan_schema, video.editkin_editgraph_schema,
+# video.editkin_auto_roto_route_schema, video.editkin_podcast_director_schema
+# (clean-room method only, snapshot 0.15.0-preview.20261029,
+# GPL-3.0-or-later, no upstream code; A gates are real
+# discipline gates, B schemas are fake contracts,
+# executed_here is false; no LLM calls, no keys, no
+# weights, no clone route, no desktop shell, no phone
+# remote, no 2.5D scenes, no retired Video Autopilot Kit).
+# Appended at the tail only; earlier registrations untouched.
+from . import editkin_mcp_plan_gate as _editkin_mcp_plan_gate  # noqa: E402,F401
+_editkin_mcp_plan_gate.register_editkin_mcp_plan_gate_capabilities_once()
+from . import editkin_editgraph_gate as _editkin_editgraph_gate  # noqa: E402,F401
+_editkin_editgraph_gate.register_editkin_editgraph_gate_capabilities_once()
+from . import editkin_auto_roto_route_gate as _editkin_auto_roto_route_gate  # noqa: E402,F401
+_editkin_auto_roto_route_gate.register_editkin_auto_roto_route_gate_capabilities_once()
+from . import editkin_podcast_director_gate as _editkin_podcast_director_gate  # noqa: E402,F401
+_editkin_podcast_director_gate.register_editkin_podcast_director_gate_capabilities_once()
+from . import editkin_mcp_plan_schema as _editkin_mcp_plan_schema  # noqa: E402,F401
+_editkin_mcp_plan_schema.register_editkin_mcp_plan_schema_capabilities_once()
+from . import editkin_editgraph_schema as _editkin_editgraph_schema  # noqa: E402,F401
+_editkin_editgraph_schema.register_editkin_editgraph_schema_capabilities_once()
+from . import editkin_auto_roto_route_schema as _editkin_auto_roto_route_schema  # noqa: E402,F401
+_editkin_auto_roto_route_schema.register_editkin_auto_roto_route_schema_capabilities_once()
+from . import editkin_podcast_director_schema as _editkin_podcast_director_schema  # noqa: E402,F401
+_editkin_podcast_director_schema.register_editkin_podcast_director_schema_capabilities_once()
 from .manifest import build_manifest as _build_3o_manifest  # noqa: E402
 from hevi.ai_drama.capabilities import register_ai_drama_capabilities_once
 register_ai_drama_capabilities_once()
