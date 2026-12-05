@@ -2130,6 +2130,28 @@ from . import multilingual_dubbing_task_schema as _multilingual_dubbing_task_sch
 _multilingual_dubbing_task_schema.register_multilingual_dubbing_task_schema_capabilities_once()
 from . import app_demo_film_task_schema as _app_demo_film_task_schema  # noqa: E402,F401
 _app_demo_film_task_schema.register_app_demo_film_task_schema_capabilities_once()
+# LiveStudio-Live graft (see LIVESTUDIO_LIVE_ATTRIBUTION.md):
+# qa.livestudio_workbench_gate, qa.livestudio_clip_scheduler_gate,
+# qa.livestudio_semantic_route_gate, video.livestudio_workbench_schema,
+# video.livestudio_clip_schedule_schema, video.livestudio_semantic_route_schema
+# (clean-room method only; no upstream code, no demo clips, no live
+# recordings, no "xiao yu" name, no keys, no platform accounts, no
+# clone route; A gates are discipline plus a runnable in-memory
+# scheduler on an injected clock, B schemas are fake contracts,
+# executed_here is false; existing xiaoya danmaku gates untouched).
+# Appended at the tail only; earlier registrations untouched.
+from . import livestudio_workbench_gate as _livestudio_workbench_gate  # noqa: E402,F401
+_livestudio_workbench_gate.register_livestudio_workbench_gate_capabilities_once()
+from . import livestudio_clip_scheduler_gate as _livestudio_clip_scheduler_gate  # noqa: E402,F401
+_livestudio_clip_scheduler_gate.register_livestudio_clip_scheduler_gate_capabilities_once()
+from . import livestudio_semantic_route_gate as _livestudio_semantic_route_gate  # noqa: E402,F401
+_livestudio_semantic_route_gate.register_livestudio_semantic_route_gate_capabilities_once()
+from . import livestudio_workbench_schema as _livestudio_workbench_schema  # noqa: E402,F401
+_livestudio_workbench_schema.register_livestudio_workbench_schema_capabilities_once()
+from . import livestudio_clip_schedule_schema as _livestudio_clip_schedule_schema  # noqa: E402,F401
+_livestudio_clip_schedule_schema.register_livestudio_clip_schedule_schema_capabilities_once()
+from . import livestudio_semantic_route_schema as _livestudio_semantic_route_schema  # noqa: E402,F401
+_livestudio_semantic_route_schema.register_livestudio_semantic_route_schema_capabilities_once()
 from .manifest import build_manifest as _build_3o_manifest  # noqa: E402
 from hevi.ai_drama.capabilities import register_ai_drama_capabilities_once
 register_ai_drama_capabilities_once()

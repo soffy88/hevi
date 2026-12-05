@@ -1,7 +1,7 @@
 """Central 3O layer attribution table for the capabilities registry.
 
 Generated from ``~/workspace/3o-conformance/layer_attribution.json``
-(643 capabilities, one entry each, no "unclassified" remainder).
+(649 capabilities, one entry each, no "unclassified" remainder).
 Regenerate — never hand-edit entries — with
 ``scripts/ci/gen_layer_attribution.py`` (reads the JSON, writes this file).
 
@@ -305,6 +305,9 @@ LAYER_ATTRIBUTION: dict[str, dict[str, Any]] = {
     'qa.krita_file_contract_gate': {"layer": 'oskill', "reason": '多规则组合门禁/算法：check_ 内联多规则或组合多个子判定（门禁规则）', "file": 'hevi/capabilities/krita_file_contract_gate.py'},
     'qa.live_action_priority_gate': {"layer": 'oskill', "reason": 'discipline gate: four action priority levels in exactly VIP, manual, choreography, danmaku order, same-level FIFO, declared choreography intervals', "file": 'hevi/capabilities/live_action_priority_gate.py'},
     'qa.live_gift_vip_gate': {"layer": 'oskill', "reason": 'discipline gate: gift batch window and trigger, at most 12 items per batch and 2 batches per minute, VIP threshold and cooldown, once-per-session member welcome that never interrupts a song', "file": 'hevi/capabilities/live_gift_vip_gate.py'},
+    'qa.livestudio_clip_scheduler_gate': {"layer": 'oskill', "reason": 'discipline gate plus runnable in-memory scheduler: idle rotation, per-rule rotation, cooldowns, live queue cap 3, 20000 ms expiry, like threshold, gift-only pools, observe default', "file": 'hevi/capabilities/livestudio_clip_scheduler_gate.py'},
+    'qa.livestudio_semantic_route_gate': {"layer": 'oskill', "reason": 'discipline gate: semantic route default off, threshold in (0, 1], timeout 250-10000 ms, concurrency cap, no key means model_key refusal, misses leaderboard by hits', "file": 'hevi/capabilities/livestudio_semantic_route_gate.py'},
+    'qa.livestudio_workbench_gate': {"layer": 'oskill', "reason": 'discipline gate: five workbench panels, non-empty library and idle pool, six triggers, 720x1280 output window, loopback-only pinned collector', "file": 'hevi/capabilities/livestudio_workbench_gate.py'},
     'qa.look_shot_separation': {"layer": 'oskill', "reason": '多规则组合门禁/算法：check_ 内联多规则或组合多个子判定（门禁规则）', "file": 'hevi/capabilities/athenaion_contract.py'},
     'qa.manim_scene_plan_gate': {"layer": 'oskill', "reason": '多规则组合门禁/算法：check_ 内联多规则或组合多个子判定（门禁规则）', "file": 'hevi/capabilities/manim_scene_plan_gate.py'},
     'qa.map_honesty_gate': {"layer": 'oskill', "reason": 'multi-rule gate: schematic vs real source, coordinates, estimate basis (gate rule)', "file": 'hevi/capabilities/map_honesty_gate.py'},
@@ -600,6 +603,9 @@ LAYER_ATTRIBUTION: dict[str, dict[str, Any]] = {
     'video.krita_asset_index': {"layer": 'obase', "reason": '导出适配契约：素材索引导出规格，执行层 fake（契约数据资产）', "file": 'hevi/capabilities/krita_asset_index.py'},
     'video.live_gift_batch_schema': {"layer": 'obase', "reason": 'contract-only adapter: fake gift batch and VIP schema, executed_here false, no payment or platform touched', "file": 'hevi/capabilities/live_gift_batch_schema.py'},
     'video.live_stage_contract': {"layer": 'obase', "reason": 'contract-only adapter: fake five-zone live stage console contract, executed_here false, no page built', "file": 'hevi/capabilities/live_stage_contract.py'},
+    'video.livestudio_clip_schedule_schema': {"layer": 'obase', "reason": 'contract-only adapter: fake clip-insertion schedule, queue cap 3, 20000 ms expiry, like threshold, gift pools, observe/auto_insert, executed_here false', "file": 'hevi/capabilities/livestudio_clip_schedule_schema.py'},
+    'video.livestudio_semantic_route_schema': {"layer": 'obase', "reason": 'contract-only adapter: fake semantic route request, text 1-500 chars, at most 254 rules, has_key only, executed_here false', "file": 'hevi/capabilities/livestudio_semantic_route_schema.py'},
+    'video.livestudio_workbench_schema': {"layer": 'obase', "reason": 'contract-only adapter: fake director workbench layout, five panels, idle pool, 720x1280 output window, executed_here false', "file": 'hevi/capabilities/livestudio_workbench_schema.py'},
     'video.lottie_overlay_adapter': {"layer": 'obase', "reason": '导出适配契约：叠加导出规格，执行层 fake（契约数据资产）', "file": 'hevi/capabilities/lottie_overlay_adapter.py'},
     'video.manim_render': {"layer": 'omodul', "reason": '多关注点业务事务：生成/校验/装配/会话状态组合，交付端到端产物（SPEC §6）', "file": 'hevi/capabilities/manim_render.py'},
     'video.map_route': {"layer": 'oprim', "reason": '单原子执行/单变换：一次外部执行或单次纯变换，内部往返属同一作业（原子执行约定）', "file": 'hevi/capabilities/maproute.py'},
