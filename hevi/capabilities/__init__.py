@@ -2196,6 +2196,22 @@ from . import kv_minimal_assets_schema as _kv_minimal_assets_schema  # noqa: E40
 _kv_minimal_assets_schema.register_kv_minimal_assets_schema_capabilities_once()
 from . import kv_director_review_schema as _kv_director_review_schema  # noqa: E402,F401
 _kv_director_review_schema.register_kv_director_review_schema_capabilities_once()
+from . import manju_combat_director_gate as _manju_combat_director_gate  # noqa: E402,F401
+_manju_combat_director_gate.register_manju_combat_director_gate_capabilities_once()
+from . import manju_precommit_locks_gate as _manju_precommit_locks_gate  # noqa: E402,F401
+_manju_precommit_locks_gate.register_manju_precommit_locks_gate_capabilities_once()
+from . import manju_feed_gates_gate as _manju_feed_gates_gate  # noqa: E402,F401
+_manju_feed_gates_gate.register_manju_feed_gates_gate_capabilities_once()
+from . import manju_scene_grid_gate as _manju_scene_grid_gate  # noqa: E402,F401
+_manju_scene_grid_gate.register_manju_scene_grid_gate_capabilities_once()
+from . import manju_combat_director_schema as _manju_combat_director_schema  # noqa: E402,F401
+_manju_combat_director_schema.register_manju_combat_director_schema_capabilities_once()
+from . import manju_precommit_locks_schema as _manju_precommit_locks_schema  # noqa: E402,F401
+_manju_precommit_locks_schema.register_manju_precommit_locks_schema_capabilities_once()
+from . import manju_feed_gates_schema as _manju_feed_gates_schema  # noqa: E402,F401
+_manju_feed_gates_schema.register_manju_feed_gates_schema_capabilities_once()
+from . import manju_scene_grid_schema as _manju_scene_grid_schema  # noqa: E402,F401
+_manju_scene_grid_schema.register_manju_scene_grid_schema_capabilities_once()
 from .manifest import build_manifest as _build_3o_manifest  # noqa: E402
 from hevi.ai_drama.capabilities import register_ai_drama_capabilities_once
 register_ai_drama_capabilities_once()
