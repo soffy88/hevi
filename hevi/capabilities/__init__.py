@@ -2180,6 +2180,22 @@ from . import editkin_auto_roto_route_schema as _editkin_auto_roto_route_schema 
 _editkin_auto_roto_route_schema.register_editkin_auto_roto_route_schema_capabilities_once()
 from . import editkin_podcast_director_schema as _editkin_podcast_director_schema  # noqa: E402,F401
 _editkin_podcast_director_schema.register_editkin_podcast_director_schema_capabilities_once()
+from . import kv_budget_route_gate as _kv_budget_route_gate  # noqa: E402,F401
+_kv_budget_route_gate.register_kv_budget_route_gate_capabilities_once()
+from . import kv_handoff_gate as _kv_handoff_gate  # noqa: E402,F401
+_kv_handoff_gate.register_kv_handoff_gate_capabilities_once()
+from . import kv_minimal_assets_gate as _kv_minimal_assets_gate  # noqa: E402,F401
+_kv_minimal_assets_gate.register_kv_minimal_assets_gate_capabilities_once()
+from . import kv_director_review_gate as _kv_director_review_gate  # noqa: E402,F401
+_kv_director_review_gate.register_kv_director_review_gate_capabilities_once()
+from . import kv_budget_route_schema as _kv_budget_route_schema  # noqa: E402,F401
+_kv_budget_route_schema.register_kv_budget_route_schema_capabilities_once()
+from . import kv_handoff_schema as _kv_handoff_schema  # noqa: E402,F401
+_kv_handoff_schema.register_kv_handoff_schema_capabilities_once()
+from . import kv_minimal_assets_schema as _kv_minimal_assets_schema  # noqa: E402,F401
+_kv_minimal_assets_schema.register_kv_minimal_assets_schema_capabilities_once()
+from . import kv_director_review_schema as _kv_director_review_schema  # noqa: E402,F401
+_kv_director_review_schema.register_kv_director_review_schema_capabilities_once()
 from .manifest import build_manifest as _build_3o_manifest  # noqa: E402
 from hevi.ai_drama.capabilities import register_ai_drama_capabilities_once
 register_ai_drama_capabilities_once()
