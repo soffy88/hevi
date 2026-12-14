@@ -2212,6 +2212,32 @@ from . import manju_feed_gates_schema as _manju_feed_gates_schema  # noqa: E402,
 _manju_feed_gates_schema.register_manju_feed_gates_schema_capabilities_once()
 from . import manju_scene_grid_schema as _manju_scene_grid_schema  # noqa: E402,F401
 _manju_scene_grid_schema.register_manju_scene_grid_schema_capabilities_once()
+# Story-studio graft (see STORY_STUDIO_ATTRIBUTION.md):
+# qa.story_jianying_export_gate, qa.story_audio_first_gate,
+# qa.story_hook_gate, qa.story_fact_table_gate,
+# video.story_jianying_export_schema,
+# video.story_audio_first_schema, video.story_hook_schema,
+# video.story_fact_table_schema (clean-room method only,
+# HEAD 6a95820, CC BY-NC-SA 4.0, no upstream code, text,
+# corpus, or reference images; A gates are real discipline
+# gates, B schemas are fake contracts, executed_here is
+# false; no TTS, no keys, no clone route).
+from . import story_jianying_export_gate as _story_jianying_export_gate  # noqa: E402,F401
+_story_jianying_export_gate.register_story_jianying_export_gate_capabilities_once()
+from . import story_audio_first_gate as _story_audio_first_gate  # noqa: E402,F401
+_story_audio_first_gate.register_story_audio_first_gate_capabilities_once()
+from . import story_hook_gate as _story_hook_gate  # noqa: E402,F401
+_story_hook_gate.register_story_hook_gate_capabilities_once()
+from . import story_fact_table_gate as _story_fact_table_gate  # noqa: E402,F401
+_story_fact_table_gate.register_story_fact_table_gate_capabilities_once()
+from . import story_jianying_export_schema as _story_jianying_export_schema  # noqa: E402,F401
+_story_jianying_export_schema.register_story_jianying_export_schema_capabilities_once()
+from . import story_audio_first_schema as _story_audio_first_schema  # noqa: E402,F401
+_story_audio_first_schema.register_story_audio_first_schema_capabilities_once()
+from . import story_hook_schema as _story_hook_schema  # noqa: E402,F401
+_story_hook_schema.register_story_hook_schema_capabilities_once()
+from . import story_fact_table_schema as _story_fact_table_schema  # noqa: E402,F401
+_story_fact_table_schema.register_story_fact_table_schema_capabilities_once()
 from .manifest import build_manifest as _build_3o_manifest  # noqa: E402
 from hevi.ai_drama.capabilities import register_ai_drama_capabilities_once
 register_ai_drama_capabilities_once()
