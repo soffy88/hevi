@@ -2238,6 +2238,35 @@ from . import story_hook_schema as _story_hook_schema  # noqa: E402,F401
 _story_hook_schema.register_story_hook_schema_capabilities_once()
 from . import story_fact_table_schema as _story_fact_table_schema  # noqa: E402,F401
 _story_fact_table_schema.register_story_fact_table_schema_capabilities_once()
+# Realistic-portrait graft (see REALISTIC_PORTRAIT_ATTRIBUTION.md):
+# qa.portrait_micro_performance_gate, qa.portrait_first_frame_gate,
+# qa.portrait_multishot_asset_gate, qa.portrait_sound_prose_gate,
+# video.portrait_micro_performance_schema,
+# video.portrait_first_frame_schema,
+# video.portrait_multishot_asset_schema,
+# video.portrait_sound_prose_schema (clean-room method only,
+# HEAD 297cd08, README declares MIT with no LICENSE file,
+# second-hand method provenance, no upstream text or example
+# prompts; A gates are real discipline gates, B schemas are
+# fake contracts, executed_here is false; no paid generation
+# line, no keys, no clone route, portrait authorization
+# required for real people).
+from . import portrait_micro_performance_gate as _portrait_micro_performance_gate  # noqa: E402,F401
+_portrait_micro_performance_gate.register_portrait_micro_performance_gate_capabilities_once()
+from . import portrait_first_frame_gate as _portrait_first_frame_gate  # noqa: E402,F401
+_portrait_first_frame_gate.register_portrait_first_frame_gate_capabilities_once()
+from . import portrait_multishot_asset_gate as _portrait_multishot_asset_gate  # noqa: E402,F401
+_portrait_multishot_asset_gate.register_portrait_multishot_asset_gate_capabilities_once()
+from . import portrait_sound_prose_gate as _portrait_sound_prose_gate  # noqa: E402,F401
+_portrait_sound_prose_gate.register_portrait_sound_prose_gate_capabilities_once()
+from . import portrait_micro_performance_schema as _portrait_micro_performance_schema  # noqa: E402,F401
+_portrait_micro_performance_schema.register_portrait_micro_performance_schema_capabilities_once()
+from . import portrait_first_frame_schema as _portrait_first_frame_schema  # noqa: E402,F401
+_portrait_first_frame_schema.register_portrait_first_frame_schema_capabilities_once()
+from . import portrait_multishot_asset_schema as _portrait_multishot_asset_schema  # noqa: E402,F401
+_portrait_multishot_asset_schema.register_portrait_multishot_asset_schema_capabilities_once()
+from . import portrait_sound_prose_schema as _portrait_sound_prose_schema  # noqa: E402,F401
+_portrait_sound_prose_schema.register_portrait_sound_prose_schema_capabilities_once()
 from .manifest import build_manifest as _build_3o_manifest  # noqa: E402
 from hevi.ai_drama.capabilities import register_ai_drama_capabilities_once
 register_ai_drama_capabilities_once()
