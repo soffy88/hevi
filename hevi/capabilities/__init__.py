@@ -2294,6 +2294,35 @@ from . import provider_queue_schema as _provider_queue_schema  # noqa: E402,F401
 _provider_queue_schema.register_provider_queue_schema_capabilities_once()
 from . import model_price_table_schema as _model_price_table_schema  # noqa: E402,F401
 _model_price_table_schema.register_model_price_table_schema_capabilities_once()
+# Muse-ugc-skills graft (see MUSE_UGC_ATTRIBUTION.md):
+# qa.ugc_line_gate, qa.ugc_review_graduation_gate,
+# qa.ugc_review_contact_sheet_gate,
+# qa.ugc_photo_reverse_gate, video.ugc_line_schema,
+# video.ugc_review_graduation_schema,
+# video.ugc_review_contact_sheet_schema,
+# video.ugc_photo_reverse_schema (clean-room method only,
+# HEAD fa027b6, MIT, no upstream code, rule text, prompt
+# templates or examples, no muse2api proxy, no cookie or
+# session handling, no auto-publish, no clone route;
+# A gates are real discipline gates, B schemas are fake
+# contracts, executed_here is false; portrait consent
+# required for real people, reverse result de-identified).
+from . import ugc_line_gate as _ugc_line_gate  # noqa: E402,F401
+_ugc_line_gate.register_ugc_line_gate_capabilities_once()
+from . import ugc_review_graduation_gate as _ugc_review_graduation_gate  # noqa: E402,F401
+_ugc_review_graduation_gate.register_ugc_review_graduation_gate_capabilities_once()
+from . import ugc_review_contact_sheet_gate as _ugc_review_contact_sheet_gate  # noqa: E402,F401
+_ugc_review_contact_sheet_gate.register_ugc_review_contact_sheet_gate_capabilities_once()
+from . import ugc_photo_reverse_gate as _ugc_photo_reverse_gate  # noqa: E402,F401
+_ugc_photo_reverse_gate.register_ugc_photo_reverse_gate_capabilities_once()
+from . import ugc_line_schema as _ugc_line_schema  # noqa: E402,F401
+_ugc_line_schema.register_ugc_line_schema_capabilities_once()
+from . import ugc_review_graduation_schema as _ugc_review_graduation_schema  # noqa: E402,F401
+_ugc_review_graduation_schema.register_ugc_review_graduation_schema_capabilities_once()
+from . import ugc_review_contact_sheet_schema as _ugc_review_contact_sheet_schema  # noqa: E402,F401
+_ugc_review_contact_sheet_schema.register_ugc_review_contact_sheet_schema_capabilities_once()
+from . import ugc_photo_reverse_schema as _ugc_photo_reverse_schema  # noqa: E402,F401
+_ugc_photo_reverse_schema.register_ugc_photo_reverse_schema_capabilities_once()
 from .manifest import build_manifest as _build_3o_manifest  # noqa: E402
 from hevi.ai_drama.capabilities import register_ai_drama_capabilities_once
 register_ai_drama_capabilities_once()
