@@ -2267,6 +2267,33 @@ from . import portrait_multishot_asset_schema as _portrait_multishot_asset_schem
 _portrait_multishot_asset_schema.register_portrait_multishot_asset_schema_capabilities_once()
 from . import portrait_sound_prose_schema as _portrait_sound_prose_schema  # noqa: E402,F401
 _portrait_sound_prose_schema.register_portrait_sound_prose_schema_capabilities_once()
+# Opendesign-tv graft (see OPENDESIGN_TV_ATTRIBUTION.md):
+# qa.remake_reference_gate, qa.canvas_dag_gate,
+# qa.provider_queue_gate, qa.model_price_table_gate,
+# video.remake_reference_schema, video.canvas_dag_schema,
+# video.provider_queue_schema,
+# video.model_price_table_schema (clean-room method only,
+# HEAD 431c494, Apache-2.0, no upstream code, templates,
+# covers or finished pieces, no telemetry, no paid cloud
+# binding, no keys, no clone route; A gates are real
+# discipline gates, B schemas are fake contracts,
+# executed_here is false).
+from . import remake_reference_gate as _remake_reference_gate  # noqa: E402,F401
+_remake_reference_gate.register_remake_reference_gate_capabilities_once()
+from . import canvas_dag_gate as _canvas_dag_gate  # noqa: E402,F401
+_canvas_dag_gate.register_canvas_dag_gate_capabilities_once()
+from . import provider_queue_gate as _provider_queue_gate  # noqa: E402,F401
+_provider_queue_gate.register_provider_queue_gate_capabilities_once()
+from . import model_price_table_gate as _model_price_table_gate  # noqa: E402,F401
+_model_price_table_gate.register_model_price_table_gate_capabilities_once()
+from . import remake_reference_schema as _remake_reference_schema  # noqa: E402,F401
+_remake_reference_schema.register_remake_reference_schema_capabilities_once()
+from . import canvas_dag_schema as _canvas_dag_schema  # noqa: E402,F401
+_canvas_dag_schema.register_canvas_dag_schema_capabilities_once()
+from . import provider_queue_schema as _provider_queue_schema  # noqa: E402,F401
+_provider_queue_schema.register_provider_queue_schema_capabilities_once()
+from . import model_price_table_schema as _model_price_table_schema  # noqa: E402,F401
+_model_price_table_schema.register_model_price_table_schema_capabilities_once()
 from .manifest import build_manifest as _build_3o_manifest  # noqa: E402
 from hevi.ai_drama.capabilities import register_ai_drama_capabilities_once
 register_ai_drama_capabilities_once()
