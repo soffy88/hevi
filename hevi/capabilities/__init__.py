@@ -2323,6 +2323,35 @@ from . import ugc_review_contact_sheet_schema as _ugc_review_contact_sheet_schem
 _ugc_review_contact_sheet_schema.register_ugc_review_contact_sheet_schema_capabilities_once()
 from . import ugc_photo_reverse_schema as _ugc_photo_reverse_schema  # noqa: E402,F401
 _ugc_photo_reverse_schema.register_ugc_photo_reverse_schema_capabilities_once()
+# Astra-animation graft (see ASTRA_ANIMATION_ATTRIBUTION.md):
+# qa.single_clock_handoff_gate, qa.beat_locked_motion_gate,
+# qa.master_readonly_check_gate, qa.review_symptom_gate,
+# video.single_clock_handoff_schema,
+# video.beat_locked_motion_schema,
+# video.master_readonly_check_schema,
+# video.review_symptom_schema (clean-room method only,
+# HEAD 5edb3b0, MIT for the skill code with media and
+# soundtrack excluded from the license, no upstream code,
+# media, soundtrack, or brand carried, no rendering body,
+# no song recipe, no clone route; A gates are real
+# discipline gates, B schemas are fake contracts,
+# executed_here is false).
+from . import single_clock_handoff_gate as _single_clock_handoff_gate  # noqa: E402,F401
+_single_clock_handoff_gate.register_single_clock_handoff_gate_capabilities_once()
+from . import beat_locked_motion_gate as _beat_locked_motion_gate  # noqa: E402,F401
+_beat_locked_motion_gate.register_beat_locked_motion_gate_capabilities_once()
+from . import master_readonly_check_gate as _master_readonly_check_gate  # noqa: E402,F401
+_master_readonly_check_gate.register_master_readonly_check_gate_capabilities_once()
+from . import review_symptom_gate as _review_symptom_gate  # noqa: E402,F401
+_review_symptom_gate.register_review_symptom_gate_capabilities_once()
+from . import single_clock_handoff_schema as _single_clock_handoff_schema  # noqa: E402,F401
+_single_clock_handoff_schema.register_single_clock_handoff_schema_capabilities_once()
+from . import beat_locked_motion_schema as _beat_locked_motion_schema  # noqa: E402,F401
+_beat_locked_motion_schema.register_beat_locked_motion_schema_capabilities_once()
+from . import master_readonly_check_schema as _master_readonly_check_schema  # noqa: E402,F401
+_master_readonly_check_schema.register_master_readonly_check_schema_capabilities_once()
+from . import review_symptom_schema as _review_symptom_schema  # noqa: E402,F401
+_review_symptom_schema.register_review_symptom_schema_capabilities_once()
 from .manifest import build_manifest as _build_3o_manifest  # noqa: E402
 from hevi.ai_drama.capabilities import register_ai_drama_capabilities_once
 register_ai_drama_capabilities_once()
