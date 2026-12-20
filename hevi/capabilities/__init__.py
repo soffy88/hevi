@@ -2352,6 +2352,34 @@ from . import master_readonly_check_schema as _master_readonly_check_schema  # n
 _master_readonly_check_schema.register_master_readonly_check_schema_capabilities_once()
 from . import review_symptom_schema as _review_symptom_schema  # noqa: E402,F401
 _review_symptom_schema.register_review_symptom_schema_capabilities_once()
+# Koubo B2 voice-unify graft (see KOUBO_B2_ATTRIBUTION.md):
+# qa.voice_unify_chain_gate, qa.voice_unify_measurement_gate,
+# qa.voice_unify_recoverability_gate, qa.voice_unify_plan_gate,
+# video.voice_unify_chain_schema,
+# video.voice_unify_measurement_schema,
+# video.voice_unify_recoverability_schema,
+# video.voice_unify_plan_schema (clean-room method only,
+# HEAD f661a6c, MIT with demo persona carve-out, no upstream
+# code, templates, persona, Renoise or MiMo route, no clone
+# route; thresholds from the 2026-12-20 evidence run on real
+# segmented audio; A gates are real discipline gates,
+# B schemas are fake contracts, executed_here is false).
+from . import voice_unify_chain_gate as _voice_unify_chain_gate  # noqa: E402,F401
+_voice_unify_chain_gate.register_voice_unify_chain_gate_capabilities_once()
+from . import voice_unify_measurement_gate as _voice_unify_measurement_gate  # noqa: E402,F401
+_voice_unify_measurement_gate.register_voice_unify_measurement_gate_capabilities_once()
+from . import voice_unify_recoverability_gate as _voice_unify_recoverability_gate  # noqa: E402,F401
+_voice_unify_recoverability_gate.register_voice_unify_recoverability_gate_capabilities_once()
+from . import voice_unify_plan_gate as _voice_unify_plan_gate  # noqa: E402,F401
+_voice_unify_plan_gate.register_voice_unify_plan_gate_capabilities_once()
+from . import voice_unify_chain_schema as _voice_unify_chain_schema  # noqa: E402,F401
+_voice_unify_chain_schema.register_voice_unify_chain_schema_capabilities_once()
+from . import voice_unify_measurement_schema as _voice_unify_measurement_schema  # noqa: E402,F401
+_voice_unify_measurement_schema.register_voice_unify_measurement_schema_capabilities_once()
+from . import voice_unify_recoverability_schema as _voice_unify_recoverability_schema  # noqa: E402,F401
+_voice_unify_recoverability_schema.register_voice_unify_recoverability_schema_capabilities_once()
+from . import voice_unify_plan_schema as _voice_unify_plan_schema  # noqa: E402,F401
+_voice_unify_plan_schema.register_voice_unify_plan_schema_capabilities_once()
 from .manifest import build_manifest as _build_3o_manifest  # noqa: E402
 from hevi.ai_drama.capabilities import register_ai_drama_capabilities_once
 register_ai_drama_capabilities_once()
