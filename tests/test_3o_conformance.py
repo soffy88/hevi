@@ -28,8 +28,8 @@ from hevi.capabilities.registry import (
     register,
 )
 
-EXPECTED_COUNT = 737
-EXPECTED_COUNT = 737
+EXPECTED_COUNT = 747
+EXPECTED_COUNT = 747
 
 
 def _dummy_capability(name: str, layer: str) -> Capability:

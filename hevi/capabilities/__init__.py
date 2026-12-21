@@ -2443,6 +2443,42 @@ from . import semantic_sampling_vocabulary_schema as _semantic_sampling_vocabula
 _semantic_sampling_vocabulary_schema.register_semantic_sampling_vocabulary_schema_capabilities_once()
 from . import openxr_blendshape_export_schema as _openxr_blendshape_export_schema  # noqa: E402,F401
 _openxr_blendshape_export_schema.register_openxr_blendshape_export_schema_capabilities_once()
+# LocAvatar realtime-engine discipline graft (see
+# LOCAVATAR_ATTRIBUTION.md): qa.streaming_window_protocol_gate,
+# qa.speculative_reply_gate, qa.latency_vram_budget_gate,
+# qa.vae_tier_selection_gate, qa.model_download_ledger_gate,
+# video.streaming_window_protocol_schema,
+# video.speculative_reply_schema,
+# video.latency_vram_budget_schema,
+# video.vae_tier_selection_schema,
+# video.model_download_ledger_schema (clean-room method
+# only, HEAD 61c5f1c, upstream code has no permissive
+# license and weights sit under two community licenses,
+# no upstream code, weights, demo material, or engine
+# carried, cloned voice and character swap refused,
+# try-on never a capability; A gates are real discipline
+# gates, B schemas are fake contracts, executed_here is
+# false).
+from . import streaming_window_protocol_gate as _streaming_window_protocol_gate  # noqa: E402,F401
+_streaming_window_protocol_gate.register_streaming_window_protocol_gate_capabilities_once()
+from . import speculative_reply_gate as _speculative_reply_gate  # noqa: E402,F401
+_speculative_reply_gate.register_speculative_reply_gate_capabilities_once()
+from . import latency_vram_budget_gate as _latency_vram_budget_gate  # noqa: E402,F401
+_latency_vram_budget_gate.register_latency_vram_budget_gate_capabilities_once()
+from . import vae_tier_selection_gate as _vae_tier_selection_gate  # noqa: E402,F401
+_vae_tier_selection_gate.register_vae_tier_selection_gate_capabilities_once()
+from . import model_download_ledger_gate as _model_download_ledger_gate  # noqa: E402,F401
+_model_download_ledger_gate.register_model_download_ledger_gate_capabilities_once()
+from . import streaming_window_protocol_schema as _streaming_window_protocol_schema  # noqa: E402,F401
+_streaming_window_protocol_schema.register_streaming_window_protocol_schema_capabilities_once()
+from . import speculative_reply_schema as _speculative_reply_schema  # noqa: E402,F401
+_speculative_reply_schema.register_speculative_reply_schema_capabilities_once()
+from . import latency_vram_budget_schema as _latency_vram_budget_schema  # noqa: E402,F401
+_latency_vram_budget_schema.register_latency_vram_budget_schema_capabilities_once()
+from . import vae_tier_selection_schema as _vae_tier_selection_schema  # noqa: E402,F401
+_vae_tier_selection_schema.register_vae_tier_selection_schema_capabilities_once()
+from . import model_download_ledger_schema as _model_download_ledger_schema  # noqa: E402,F401
+_model_download_ledger_schema.register_model_download_ledger_schema_capabilities_once()
 from .manifest import build_manifest as _build_3o_manifest  # noqa: E402
 from hevi.ai_drama.capabilities import register_ai_drama_capabilities_once
 register_ai_drama_capabilities_once()
