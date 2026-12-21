@@ -2411,6 +2411,38 @@ from . import voice_provider_matrix_schema as _voice_provider_matrix_schema  # n
 _voice_provider_matrix_schema.register_voice_provider_matrix_schema_capabilities_once()
 from . import avatar_asset_readiness_schema as _avatar_asset_readiness_schema  # noqa: E402,F401
 _avatar_asset_readiness_schema.register_avatar_asset_readiness_schema_capabilities_once()
+# GNM parametric-head method graft (see
+# GNM_ATTRIBUTION.md): qa.parametric_head_asset_gate,
+# qa.head_fitting_gate,
+# qa.semantic_sampling_vocabulary_gate,
+# qa.openxr_blendshape_export_gate,
+# video.parametric_head_asset_schema,
+# video.head_fitting_schema,
+# video.semantic_sampling_vocabulary_schema,
+# video.openxr_blendshape_export_schema (clean-room
+# method only, HEAD 3d1b7758a, Apache-2.0, no upstream
+# code, weights, sample material, label lists or mapping
+# tables carried, no tensorflow/jax or weight download
+# route, face-swap and clone routes refused, real-person
+# fitting behind portrait authorization; A gates are real
+# discipline gates, B schemas are fake contracts,
+# executed_here is false).
+from . import parametric_head_asset_gate as _parametric_head_asset_gate  # noqa: E402,F401
+_parametric_head_asset_gate.register_parametric_head_asset_gate_capabilities_once()
+from . import head_fitting_gate as _head_fitting_gate  # noqa: E402,F401
+_head_fitting_gate.register_head_fitting_gate_capabilities_once()
+from . import semantic_sampling_vocabulary_gate as _semantic_sampling_vocabulary_gate  # noqa: E402,F401
+_semantic_sampling_vocabulary_gate.register_semantic_sampling_vocabulary_gate_capabilities_once()
+from . import openxr_blendshape_export_gate as _openxr_blendshape_export_gate  # noqa: E402,F401
+_openxr_blendshape_export_gate.register_openxr_blendshape_export_gate_capabilities_once()
+from . import parametric_head_asset_schema as _parametric_head_asset_schema  # noqa: E402,F401
+_parametric_head_asset_schema.register_parametric_head_asset_schema_capabilities_once()
+from . import head_fitting_schema as _head_fitting_schema  # noqa: E402,F401
+_head_fitting_schema.register_head_fitting_schema_capabilities_once()
+from . import semantic_sampling_vocabulary_schema as _semantic_sampling_vocabulary_schema  # noqa: E402,F401
+_semantic_sampling_vocabulary_schema.register_semantic_sampling_vocabulary_schema_capabilities_once()
+from . import openxr_blendshape_export_schema as _openxr_blendshape_export_schema  # noqa: E402,F401
+_openxr_blendshape_export_schema.register_openxr_blendshape_export_schema_capabilities_once()
 from .manifest import build_manifest as _build_3o_manifest  # noqa: E402
 from hevi.ai_drama.capabilities import register_ai_drama_capabilities_once
 register_ai_drama_capabilities_once()
