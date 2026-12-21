@@ -2411,6 +2411,34 @@ from . import voice_provider_matrix_schema as _voice_provider_matrix_schema  # n
 _voice_provider_matrix_schema.register_voice_provider_matrix_schema_capabilities_once()
 from . import avatar_asset_readiness_schema as _avatar_asset_readiness_schema  # noqa: E402,F401
 _avatar_asset_readiness_schema.register_avatar_asset_readiness_schema_capabilities_once()
+# Code2Video critic graft (see CODE2VIDEO_ATTRIBUTION.md):
+# qa.visual_anchor_table_gate, qa.critic_feedback_gate,
+# qa.critic_revision_loop_gate, qa.teach_quiz_eval_gate,
+# video.visual_anchor_table_schema,
+# video.critic_feedback_schema,
+# video.critic_revision_loop_schema,
+# video.teach_quiz_eval_schema (clean-room method only,
+# HEAD 6375092, MIT, no upstream code, prompt, grid image,
+# icon, benchmark question or video carried, critic
+# silence fails closed, no external API route; A gates
+# are real discipline gates, B schemas are fake
+# contracts, executed_here is false).
+from . import visual_anchor_table_gate as _visual_anchor_table_gate  # noqa: E402,F401
+_visual_anchor_table_gate.register_visual_anchor_table_gate_capabilities_once()
+from . import critic_feedback_gate as _critic_feedback_gate  # noqa: E402,F401
+_critic_feedback_gate.register_critic_feedback_gate_capabilities_once()
+from . import critic_revision_loop_gate as _critic_revision_loop_gate  # noqa: E402,F401
+_critic_revision_loop_gate.register_critic_revision_loop_gate_capabilities_once()
+from . import teach_quiz_eval_gate as _teach_quiz_eval_gate  # noqa: E402,F401
+_teach_quiz_eval_gate.register_teach_quiz_eval_gate_capabilities_once()
+from . import visual_anchor_table_schema as _visual_anchor_table_schema  # noqa: E402,F401
+_visual_anchor_table_schema.register_visual_anchor_table_schema_capabilities_once()
+from . import critic_feedback_schema as _critic_feedback_schema  # noqa: E402,F401
+_critic_feedback_schema.register_critic_feedback_schema_capabilities_once()
+from . import critic_revision_loop_schema as _critic_revision_loop_schema  # noqa: E402,F401
+_critic_revision_loop_schema.register_critic_revision_loop_schema_capabilities_once()
+from . import teach_quiz_eval_schema as _teach_quiz_eval_schema  # noqa: E402,F401
+_teach_quiz_eval_schema.register_teach_quiz_eval_schema_capabilities_once()
 from .manifest import build_manifest as _build_3o_manifest  # noqa: E402
 from hevi.ai_drama.capabilities import register_ai_drama_capabilities_once
 register_ai_drama_capabilities_once()
