@@ -2380,6 +2380,37 @@ from . import voice_unify_recoverability_schema as _voice_unify_recoverability_s
 _voice_unify_recoverability_schema.register_voice_unify_recoverability_schema_capabilities_once()
 from . import voice_unify_plan_schema as _voice_unify_plan_schema  # noqa: E402,F401
 _voice_unify_plan_schema.register_voice_unify_plan_schema_capabilities_once()
+# Xiaoyu realtime-session discipline graft (see
+# XIAOYU_ATTRIBUTION.md): qa.realtime_session_billing_gate,
+# qa.quick_action_discipline_gate,
+# qa.voice_provider_matrix_gate,
+# qa.avatar_asset_readiness_gate,
+# video.realtime_session_billing_schema,
+# video.quick_action_discipline_schema,
+# video.voice_provider_matrix_schema,
+# video.avatar_asset_readiness_schema (clean-room method
+# only, HEAD aa6f959, AGPL-3.0, no upstream code, action
+# vocabulary, voice catalog, persona or brand carried,
+# companion positioning refused, no clone route, no
+# Vidu/Agora/Qwen/Doubao route or key; A gates are real
+# discipline gates, B schemas are fake contracts,
+# executed_here is false).
+from . import realtime_session_billing_gate as _realtime_session_billing_gate  # noqa: E402,F401
+_realtime_session_billing_gate.register_realtime_session_billing_gate_capabilities_once()
+from . import quick_action_discipline_gate as _quick_action_discipline_gate  # noqa: E402,F401
+_quick_action_discipline_gate.register_quick_action_discipline_gate_capabilities_once()
+from . import voice_provider_matrix_gate as _voice_provider_matrix_gate  # noqa: E402,F401
+_voice_provider_matrix_gate.register_voice_provider_matrix_gate_capabilities_once()
+from . import avatar_asset_readiness_gate as _avatar_asset_readiness_gate  # noqa: E402,F401
+_avatar_asset_readiness_gate.register_avatar_asset_readiness_gate_capabilities_once()
+from . import realtime_session_billing_schema as _realtime_session_billing_schema  # noqa: E402,F401
+_realtime_session_billing_schema.register_realtime_session_billing_schema_capabilities_once()
+from . import quick_action_discipline_schema as _quick_action_discipline_schema  # noqa: E402,F401
+_quick_action_discipline_schema.register_quick_action_discipline_schema_capabilities_once()
+from . import voice_provider_matrix_schema as _voice_provider_matrix_schema  # noqa: E402,F401
+_voice_provider_matrix_schema.register_voice_provider_matrix_schema_capabilities_once()
+from . import avatar_asset_readiness_schema as _avatar_asset_readiness_schema  # noqa: E402,F401
+_avatar_asset_readiness_schema.register_avatar_asset_readiness_schema_capabilities_once()
 from .manifest import build_manifest as _build_3o_manifest  # noqa: E402
 from hevi.ai_drama.capabilities import register_ai_drama_capabilities_once
 register_ai_drama_capabilities_once()
