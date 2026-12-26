@@ -2479,6 +2479,26 @@ from . import vae_tier_selection_schema as _vae_tier_selection_schema  # noqa: E
 _vae_tier_selection_schema.register_vae_tier_selection_schema_capabilities_once()
 from . import model_download_ledger_schema as _model_download_ledger_schema  # noqa: E402,F401
 _model_download_ledger_schema.register_model_download_ledger_schema_capabilities_once()
+# cyber-xiaoya-live incremental method graft (see
+# CYBER_XIAOYA_INC_ATTRIBUTION.md):
+# qa.danmaku_attack_interception_gate,
+# qa.danmaku_command_routing_isolation_gate,
+# video.danmaku_attack_interception_schema,
+# video.danmaku_command_routing_isolation_schema
+# (clean-room method only, HEAD d6c7887, AGPL-3.0, no
+# upstream code, patterns, persona, copy, brand, or logo
+# carried, clone and paid live routes refused, auto firing
+# only with explicit owner approval; A gates are real
+# discipline gates, B schemas are fake contracts,
+# executed_here is false).
+from . import danmaku_attack_interception_gate as _danmaku_attack_interception_gate  # noqa: E402,F401
+_danmaku_attack_interception_gate.register_danmaku_attack_interception_gate_capabilities_once()
+from . import danmaku_command_routing_isolation_gate as _danmaku_command_routing_isolation_gate  # noqa: E402,F401
+_danmaku_command_routing_isolation_gate.register_danmaku_command_routing_isolation_gate_capabilities_once()
+from . import danmaku_attack_interception_schema as _danmaku_attack_interception_schema  # noqa: E402,F401
+_danmaku_attack_interception_schema.register_danmaku_attack_interception_schema_capabilities_once()
+from . import danmaku_command_routing_isolation_schema as _danmaku_command_routing_isolation_schema  # noqa: E402,F401
+_danmaku_command_routing_isolation_schema.register_danmaku_command_routing_isolation_schema_capabilities_once()
 from .manifest import build_manifest as _build_3o_manifest  # noqa: E402
 from hevi.ai_drama.capabilities import register_ai_drama_capabilities_once
 register_ai_drama_capabilities_once()
