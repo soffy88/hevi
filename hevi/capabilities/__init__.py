@@ -2604,6 +2604,26 @@ from . import html_render_lint_schema as _html_render_lint_schema  # noqa: E402,
 _html_render_lint_schema.register_html_render_lint_schema_capabilities_once()
 from . import cutpoint_score_qc_schema as _cutpoint_score_qc_schema  # noqa: E402,F401
 _cutpoint_score_qc_schema.register_cutpoint_score_qc_schema_capabilities_once()
+# benchmark teardown method graft (see
+# BENCHMARK_TEARDOWN_ATTRIBUTION.md):
+# video.benchmark_teardown_measure,
+# qa.prompt_physicalization_gate,
+# qa.shot_tier_prompt_gate,
+# qa.muse_video_preflight_gate
+# (clean-room method only, no article text, template wording,
+# sample footage, face, persona, or choreography carried;
+# replication of other people's persona accounts refused,
+# teardown for own characters only; measurement is real and
+# local-file-only with a rights declaration, gates judge
+# records and never block generation).
+from . import benchmark_teardown_measure as _benchmark_teardown_measure  # noqa: E402,F401
+_benchmark_teardown_measure.register_benchmark_teardown_measure_capabilities_once()
+from . import prompt_physicalization_gate as _prompt_physicalization_gate  # noqa: E402,F401
+_prompt_physicalization_gate.register_prompt_physicalization_gate_capabilities_once()
+from . import shot_tier_prompt_gate as _shot_tier_prompt_gate  # noqa: E402,F401
+_shot_tier_prompt_gate.register_shot_tier_prompt_gate_capabilities_once()
+from . import muse_video_preflight_gate as _muse_video_preflight_gate  # noqa: E402,F401
+_muse_video_preflight_gate.register_muse_video_preflight_gate_capabilities_once()
 from .manifest import build_manifest as _build_3o_manifest  # noqa: E402
 from hevi.ai_drama.capabilities import register_ai_drama_capabilities_once
 register_ai_drama_capabilities_once()
