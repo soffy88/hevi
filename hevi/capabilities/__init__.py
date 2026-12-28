@@ -2499,6 +2499,38 @@ from . import danmaku_attack_interception_schema as _danmaku_attack_interception
 _danmaku_attack_interception_schema.register_danmaku_attack_interception_schema_capabilities_once()
 from . import danmaku_command_routing_isolation_schema as _danmaku_command_routing_isolation_schema  # noqa: E402,F401
 _danmaku_command_routing_isolation_schema.register_danmaku_command_routing_isolation_schema_capabilities_once()
+# ai-pose-gallery-zh incremental method graft (see
+# POSE_GALLERY_INC_ATTRIBUTION.md):
+# qa.remote_gallery_retrieval_gate,
+# qa.character_card_index_gate,
+# qa.character_card_recipe_gate,
+# qa.character_sheet_layout_gate,
+# video.remote_gallery_retrieval_schema,
+# video.character_card_index_schema,
+# video.character_card_recipe_schema,
+# video.character_sheet_layout_schema
+# (clean-room method only, HEAD b32ad4d, code MIT but images and
+# character cards non-commercial no resale, no upstream code,
+# image, card data, copy, or brand carried, remote retrieval
+# read-only and credential-free with local fallback, sensitive
+# card categories blocked by default; A gates are real discipline
+# gates, B schemas are fake contracts, executed_here is false).
+from . import remote_gallery_retrieval_gate as _remote_gallery_retrieval_gate  # noqa: E402,F401
+_remote_gallery_retrieval_gate.register_remote_gallery_retrieval_gate_capabilities_once()
+from . import character_card_index_gate as _character_card_index_gate  # noqa: E402,F401
+_character_card_index_gate.register_character_card_index_gate_capabilities_once()
+from . import character_card_recipe_gate as _character_card_recipe_gate  # noqa: E402,F401
+_character_card_recipe_gate.register_character_card_recipe_gate_capabilities_once()
+from . import character_sheet_layout_gate as _character_sheet_layout_gate  # noqa: E402,F401
+_character_sheet_layout_gate.register_character_sheet_layout_gate_capabilities_once()
+from . import remote_gallery_retrieval_schema as _remote_gallery_retrieval_schema  # noqa: E402,F401
+_remote_gallery_retrieval_schema.register_remote_gallery_retrieval_schema_capabilities_once()
+from . import character_card_index_schema as _character_card_index_schema  # noqa: E402,F401
+_character_card_index_schema.register_character_card_index_schema_capabilities_once()
+from . import character_card_recipe_schema as _character_card_recipe_schema  # noqa: E402,F401
+_character_card_recipe_schema.register_character_card_recipe_schema_capabilities_once()
+from . import character_sheet_layout_schema as _character_sheet_layout_schema  # noqa: E402,F401
+_character_sheet_layout_schema.register_character_sheet_layout_schema_capabilities_once()
 from .manifest import build_manifest as _build_3o_manifest  # noqa: E402
 from hevi.ai_drama.capabilities import register_ai_drama_capabilities_once
 register_ai_drama_capabilities_once()
