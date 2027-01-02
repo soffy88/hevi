@@ -2531,6 +2531,38 @@ from . import character_card_recipe_schema as _character_card_recipe_schema  # n
 _character_card_recipe_schema.register_character_card_recipe_schema_capabilities_once()
 from . import character_sheet_layout_schema as _character_sheet_layout_schema  # noqa: E402,F401
 _character_sheet_layout_schema.register_character_sheet_layout_schema_capabilities_once()
+# digital-human-real method graft (see
+# DIGITAL_HUMAN_REAL_ATTRIBUTION.md):
+# qa.second_level_storyboard_gate,
+# qa.segment_pose_handoff_gate,
+# qa.gaze_detail_coverage_gate,
+# qa.speech_rate_budget_gate,
+# video.second_level_storyboard_schema,
+# video.segment_pose_handoff_schema,
+# video.gaze_detail_coverage_schema,
+# video.speech_rate_budget_schema
+# (clean-room method only, HEAD 6da958e, MIT docs, no
+# upstream text, template, demo media, or brand carried,
+# voice-clone entry and paid Bailian/HappyWan/Wan routes
+# refused; A gates are real discipline gates judging
+# declared plans only, B schemas are fake contracts,
+# executed_here is false).
+from . import second_level_storyboard_gate as _second_level_storyboard_gate  # noqa: E402,F401
+_second_level_storyboard_gate.register_second_level_storyboard_gate_capabilities_once()
+from . import segment_pose_handoff_gate as _segment_pose_handoff_gate  # noqa: E402,F401
+_segment_pose_handoff_gate.register_segment_pose_handoff_gate_capabilities_once()
+from . import gaze_detail_coverage_gate as _gaze_detail_coverage_gate  # noqa: E402,F401
+_gaze_detail_coverage_gate.register_gaze_detail_coverage_gate_capabilities_once()
+from . import speech_rate_budget_gate as _speech_rate_budget_gate  # noqa: E402,F401
+_speech_rate_budget_gate.register_speech_rate_budget_gate_capabilities_once()
+from . import second_level_storyboard_schema as _second_level_storyboard_schema  # noqa: E402,F401
+_second_level_storyboard_schema.register_second_level_storyboard_schema_capabilities_once()
+from . import segment_pose_handoff_schema as _segment_pose_handoff_schema  # noqa: E402,F401
+_segment_pose_handoff_schema.register_segment_pose_handoff_schema_capabilities_once()
+from . import gaze_detail_coverage_schema as _gaze_detail_coverage_schema  # noqa: E402,F401
+_gaze_detail_coverage_schema.register_gaze_detail_coverage_schema_capabilities_once()
+from . import speech_rate_budget_schema as _speech_rate_budget_schema  # noqa: E402,F401
+_speech_rate_budget_schema.register_speech_rate_budget_schema_capabilities_once()
 from .manifest import build_manifest as _build_3o_manifest  # noqa: E402
 from hevi.ai_drama.capabilities import register_ai_drama_capabilities_once
 register_ai_drama_capabilities_once()
