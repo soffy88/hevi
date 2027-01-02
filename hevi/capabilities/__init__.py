@@ -2563,6 +2563,47 @@ from . import gaze_detail_coverage_schema as _gaze_detail_coverage_schema  # noq
 _gaze_detail_coverage_schema.register_gaze_detail_coverage_schema_capabilities_once()
 from . import speech_rate_budget_schema as _speech_rate_budget_schema  # noqa: E402,F401
 _speech_rate_budget_schema.register_speech_rate_budget_schema_capabilities_once()
+# Cash-OneTake method graft (see CASH_ONETAKE_ATTRIBUTION.md):
+# qa.word_anchor_retime_gate,
+# qa.alpha_matte_refine_gate,
+# qa.camera_rig_layer_gate,
+# qa.blender_headless_discipline_gate,
+# qa.html_render_lint_gate,
+# qa.cutpoint_score_qc_gate,
+# video.word_anchor_retime_schema,
+# video.alpha_matte_refine_schema,
+# video.camera_rig_layer_schema,
+# video.blender_headless_discipline_schema,
+# video.html_render_lint_schema,
+# video.cutpoint_score_qc_schema
+# (clean-room method only, MIT upstream, no code/copy/assets/brand
+# carried, voice-clone and paid-generation routes never connected;
+# A gates are real discipline gates, B schemas are fake contracts,
+# executed_here is false, thresholds uncalibrated).
+from . import word_anchor_retime_gate as _word_anchor_retime_gate  # noqa: E402,F401
+_word_anchor_retime_gate.register_word_anchor_retime_gate_capabilities_once()
+from . import alpha_matte_refine_gate as _alpha_matte_refine_gate  # noqa: E402,F401
+_alpha_matte_refine_gate.register_alpha_matte_refine_gate_capabilities_once()
+from . import camera_rig_layer_gate as _camera_rig_layer_gate  # noqa: E402,F401
+_camera_rig_layer_gate.register_camera_rig_layer_gate_capabilities_once()
+from . import blender_headless_discipline_gate as _blender_headless_discipline_gate  # noqa: E402,F401
+_blender_headless_discipline_gate.register_blender_headless_discipline_gate_capabilities_once()
+from . import html_render_lint_gate as _html_render_lint_gate  # noqa: E402,F401
+_html_render_lint_gate.register_html_render_lint_gate_capabilities_once()
+from . import cutpoint_score_qc_gate as _cutpoint_score_qc_gate  # noqa: E402,F401
+_cutpoint_score_qc_gate.register_cutpoint_score_qc_gate_capabilities_once()
+from . import word_anchor_retime_schema as _word_anchor_retime_schema  # noqa: E402,F401
+_word_anchor_retime_schema.register_word_anchor_retime_schema_capabilities_once()
+from . import alpha_matte_refine_schema as _alpha_matte_refine_schema  # noqa: E402,F401
+_alpha_matte_refine_schema.register_alpha_matte_refine_schema_capabilities_once()
+from . import camera_rig_layer_schema as _camera_rig_layer_schema  # noqa: E402,F401
+_camera_rig_layer_schema.register_camera_rig_layer_schema_capabilities_once()
+from . import blender_headless_discipline_schema as _blender_headless_discipline_schema  # noqa: E402,F401
+_blender_headless_discipline_schema.register_blender_headless_discipline_schema_capabilities_once()
+from . import html_render_lint_schema as _html_render_lint_schema  # noqa: E402,F401
+_html_render_lint_schema.register_html_render_lint_schema_capabilities_once()
+from . import cutpoint_score_qc_schema as _cutpoint_score_qc_schema  # noqa: E402,F401
+_cutpoint_score_qc_schema.register_cutpoint_score_qc_schema_capabilities_once()
 from .manifest import build_manifest as _build_3o_manifest  # noqa: E402
 from hevi.ai_drama.capabilities import register_ai_drama_capabilities_once
 register_ai_drama_capabilities_once()
